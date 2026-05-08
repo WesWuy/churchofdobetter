@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Church of Do Better</title>
+<meta name="description" content="We gather not because we are finished, but because we are willing. Do better. Help another do better.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+<main class="home-main">
+  <h1 class="home-wordmark">The Church of <span class="ornament">✦</span> Do Better</h1>
+  <p class="home-mission">We gather not because we are finished, but because we are willing.</p>
+  <p class="home-tagline">Do better. Help another do better.</p>
+
+  <p class="home-prompt">Where do you need to do better today?</p>
+  <p class="home-prompt-sub">A daily reflection · the doctrine answers</p>
+
+  <form class="ask-form" id="reflect">
+    <div class="ask-row">
+      <textarea
+        id="q"
+        name="q"
+        autocomplete="off"
+        autofocus
+        rows="1"
+        placeholder="Tell me in your own words…"
+        aria-label="Where do you need to do better today"></textarea>
+      <button type="submit">Reflect</button>
+    </div>
+  </form>
+
+  <div id="result" class="reflection-result" hidden></div>
+
+  <div class="ornament-rule" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <ul class="pillars-grid" aria-label="The five pillars">
+    <li>
+      <a href="doctrine.html#pillar-1">
+        <p class="num">Pillar 1</p>
+        <h3>Personal Growth & Daily Improvement</h3>
+        <p>Transformation is built one honest step at a time.</p>
+      </a>
+    </li>
+    <li>
+      <a href="doctrine.html#pillar-2">
+        <p class="num">Pillar 2</p>
+        <h3>Human Dignity & Brotherhood</h3>
+        <p>Every person carries equal dignity, even while still growing.</p>
+      </a>
+    </li>
+    <li>
+      <a href="doctrine.html#pillar-3">
+        <p class="num">Pillar 3</p>
+        <h3>Self-Mastery & Responsibility</h3>
+        <p>Freedom begins within. Self-control is freedom.</p>
+      </a>
+    </li>
+    <li>
+      <a href="doctrine.html#pillar-4">
+        <p class="num">Pillar 4</p>
+        <h3>Truth, Accountability & Forgiveness</h3>
+        <p>Truth and mercy belong together. Accountability is love with a backbone.</p>
+      </a>
+    </li>
+    <li>
+      <a href="doctrine.html#pillar-5">
+        <p class="num">Pillar 5</p>
+        <h3>Faith, Purpose & Mission</h3>
+        <p>Belief becomes real when it changes how we live.</p>
+      </a>
+    </li>
+  </ul>
+</main>
+
+<footer class="home-foot">
+  <a href="doctrine.html">Doctrine</a>
+  <span class="dot-sep">·</span>
+  <a href="abbotts.html">The Abbotts Three</a>
+  <span class="dot-sep">·</span>
+  <a href="path.html">The Path</a>
+  <span class="dot-sep">·</span>
+  <a href="about.html">About</a>
+  <span class="dot-sep">·</span>
+  <a href="disclaimer.html">Disclaimer</a>
+</footer>
+
+<script>
+(function() {
+  // The 25 Tenets, indexed by pillar.
+  const TENETS = [
+    { p: 1, n: 1,  text: "Every step upward matters.",                                                                         gloss: "No improvement is too small to honour." },
+    { p: 1, n: 2,  text: "Better is built daily.",                                                                              gloss: "Transformation is not a single moment; it is a repeated choice." },
+    { p: 1, n: 3,  text: "Discipline is devotion made visible.",                                                                gloss: "What we repeatedly practice reveals what we truly value." },
+    { p: 1, n: 4,  text: "Humility keeps the door open to growth.",                                                             gloss: "The person who cannot be corrected cannot be improved." },
+    { p: 1, n: 5,  text: "Repentance means turning around.",                                                                    gloss: "To do better, we must be willing to stop walking in the wrong direction." },
+    { p: 2, n: 6,  text: "Human worth is equal; human development is ongoing.",                                                 gloss: "Everyone carries dignity, even while still growing." },
+    { p: 2, n: 7,  text: "The strength of the circle is measured by how safely its weakest member can grow.",                   gloss: "We do not shame the struggling person; we strengthen the environment around them." },
+    { p: 2, n: 8,  text: "Brotherhood is medicine.",                                                                            gloss: "Isolation weakens us; honest fellowship strengthens us." },
+    { p: 2, n: 9,  text: "We rise by helping others rise.",                                                                     gloss: "No one becomes truly better by leaving everyone else behind." },
+    { p: 2, n: 10, text: "Service is the highest status.",                                                                      gloss: "The greatest among us is the one most willing to serve." },
+    { p: 3, n: 11, text: "Self-control is freedom.",                                                                            gloss: "A person who governs themselves cannot be easily ruled by impulse, fear, anger, addiction, or approval." },
+    { p: 3, n: 12, text: "We clean our own house first.",                                                                       gloss: "Before judging the world, we examine our own thoughts, habits, motives, and actions." },
+    { p: 3, n: 13, text: "The body is a temple of responsibility.",                                                             gloss: "We honour our health, energy, sleep, food, movement, and environment." },
+    { p: 3, n: 14, text: "We do not confuse comfort with peace.",                                                               gloss: "True peace often requires courage, honesty, and change." },
+    { p: 3, n: 15, text: "Courage is doing right while afraid.",                                                                gloss: "Fear is not failure; surrendering to fear is where the work begins." },
+    { p: 4, n: 16, text: "Accountability is love with a backbone.",                                                             gloss: "We correct one another without humiliation." },
+    { p: 4, n: 17, text: "Truth spoken with love is sacred.",                                                                   gloss: "We reject both cruelty disguised as honesty and cowardice disguised as kindness." },
+    { p: 4, n: 18, text: "Words are seeds.",                                                                                    gloss: "We speak with intention because language shapes reality, identity, and relationships." },
+    { p: 4, n: 19, text: "Forgiveness frees the future.",                                                                       gloss: "We do not deny wrongdoing, but we refuse to be chained to resentment." },
+    { p: 4, n: 20, text: "We do not worship weakness, but we do welcome honesty.",                                              gloss: "Struggle is not the goal; transformation is." },
+    { p: 5, n: 21, text: "Gratitude is the ground we stand on.",                                                                gloss: "Before we seek more, we bless what is already present." },
+    { p: 5, n: 22, text: "A person's strength is proven by what they protect, not what they dominate.",                         gloss: "Power is for service, not control." },
+    { p: 5, n: 23, text: "Purpose turns pain into power.",                                                                      gloss: "What we survive can become what we use to help others heal." },
+    { p: 5, n: 24, text: "Faith without action is unfinished.",                                                                 gloss: "Belief becomes real when it changes how we live." },
+    { p: 5, n: 25, text: "Do better, then help another do better.",                                                             gloss: "This is the path, the practice, and the mission." }
+  ];
+
+  const PILLAR_NAMES = {
+    1: 'Personal Growth & Daily Improvement',
+    2: 'Human Dignity & Brotherhood',
+    3: 'Self-Mastery & Responsibility',
+    4: 'Truth, Accountability & Forgiveness',
+    5: 'Faith, Purpose & Mission'
+  };
+
+  const PILLAR_KEYWORDS = {
+    1: ['growth','grow','small','step','tiny','progress','progression','discipline','disciplined','humble','humility','fail','failed','failure','restart','begin','beginning','start','starting','again','daily','today','keep going','try','trying','practice','turn','turning','change','changing','repent','repentance'],
+    2: ['lonely','loneliness','alone','isolated','isolation','friend','friends','friendless','brother','brotherhood','community','belong','belonging','help','helping','service','serve','others','people','family','family','shame','shamed','shaming','dignity','worth','worthless','equal','status','rise'],
+    3: ['drink','drinking','drunk','alcohol','drug','drugs','porn','addict','addiction','addicted','sober','tempt','temptation','control','self-control','impulse','body','health','sleep','exercise','food','eating','rest','comfort','hard','difficult','fear','afraid','scared','courage','brave','react','reactive','anger','angry','rage','approval'],
+    4: ['lie','lied','lying','dishonest','truth','honest','honesty','hide','hiding','forgive','forgiveness','forgave','resent','resentment','grudge','accountable','accountability','confront','correction','words','said','spoke','speaking','say','tongue','what i said','blame'],
+    5: ['purpose','purposeless','meaning','meaningless','pain','painful','hurt','suffering','grief','loss','grateful','gratitude','thankful','protect','protection','mission','calling','faith','faithful','believe','belief','god','prayer','pray','spirit','spiritual','soul','why','reason','what for','protect']
+  };
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+    });
+  }
+
+  function pickPillar(answer) {
+    if (!answer) return null;
+    const lower = answer.toLowerCase();
+    let best = null, bestScore = 0;
+    for (const [p, kws] of Object.entries(PILLAR_KEYWORDS)) {
+      let score = 0;
+      for (const kw of kws) { if (lower.includes(kw)) score++; }
+      if (score > bestScore) { bestScore = score; best = parseInt(p, 10); }
+    }
+    return bestScore > 0 ? best : null;
+  }
+
+  function pickTenet(pillar, answer) {
+    if (!pillar) {
+      // No keyword match — pick at random across all 25.
+      return TENETS[Math.floor(Math.random() * TENETS.length)];
+    }
+    // Pick the first tenet whose gloss most matches the answer; otherwise random within pillar.
+    const inPillar = TENETS.filter(t => t.p === pillar);
+    const lower = answer.toLowerCase();
+    let bestTenet = null, bestScore = 0;
+    for (const t of inPillar) {
+      const hay = (t.text + ' ' + t.gloss).toLowerCase();
+      let score = 0;
+      for (const word of lower.split(/\W+/).filter(w => w.length >= 4)) {
+        if (hay.includes(word)) score++;
+      }
+      if (score > bestScore) { bestScore = score; bestTenet = t; }
+    }
+    return bestTenet || inPillar[Math.floor(Math.random() * inPillar.length)];
+  }
+
+  const PROMPTS = [
+    "Sit with this for ten minutes before you do anything else.",
+    "Name one small step you can take today on this.",
+    "Who in your life would tell you the truth about this?",
+    "What would your better self do here?",
+    "Where is the door, even if you don't walk through it yet?",
+    "Stop, breathe, then re-read the tenet."
+  ];
+
+  document.getElementById('reflect').addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    const q = document.getElementById('q').value.trim();
+    if (!q) return;
+    const pillar = pickPillar(q);
+    const tenet = pickTenet(pillar, q);
+    const prompt = PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
+    const pillarLabel = pillar ? `Pillar ${pillar} · ${PILLAR_NAMES[pillar]}` : 'A tenet for today';
+    const result = document.getElementById('result');
+    result.hidden = false;
+    result.innerHTML =
+      '<p class="pillar-tag">' + escapeHtml(pillarLabel) + '</p>' +
+      '<p class="tenet-text">' + escapeHtml(tenet.n + '. ' + tenet.text) + '</p>' +
+      '<p class="prompt">' + escapeHtml(tenet.gloss) + '</p>' +
+      '<p class="prompt" style="margin-top: 0.5rem;">' + escapeHtml(prompt) + '</p>' +
+      '<p class="meta">Daily Reflection · doctrine-matched · live AI agent in development</p>';
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+</body>
+</html>
