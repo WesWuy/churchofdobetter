@@ -1,9 +1,9 @@
-# churchofdobetter.org
+# churchofbettermen.org
 
 > We gather not because we are finished, but because we are willing.
 > Do better. Help another do better.
 
-The public site for **The Church of Do Better** — a Christ-rooted, multi-faith-welcoming community of practice grounded in 5 Pillars and 25 Tenets.
+The public site for **The Church of Better Men** — a Christ-rooted, multi-faith-welcoming community of practice grounded in 5 Pillars and 25 Tenets.
 
 ## What's in this repo
 
@@ -30,7 +30,7 @@ A live AI agent backed by Claude is in development. When it ships, the reflectio
 
 ## Connection to gogoselfcontrol.org
 
-The Church of Do Better founded [gogoselfcontrol.org](https://gogoselfcontrol.org) — a directory of men's gatherings across the English-speaking world. The directory is religion-dry by design and serves men of every tradition. The two sites cross-link in their About pages.
+The Church of Better Men founded [gogoselfcontrol.org](https://gogoselfcontrol.org) — a directory of men's gatherings across the English-speaking world. The directory is religion-dry by design and serves men of every tradition. The two sites cross-link in their About pages.
 
 ## Local preview
 
